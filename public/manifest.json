@@ -1,0 +1,17 @@
+{
+    "name": "Memegen",
+    "short_name": "Memegen",
+    "description": "Basic meme generator",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#6e268a",
+    "theme_color": "#6e268a",
+    "orientation": "portrait",
+    "icons": [
+        {
+            "src": "/logo.png",
+            "type": "image/png"
+        }
+    ]
+}
+  

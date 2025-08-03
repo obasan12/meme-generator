@@ -1,0 +1,532 @@
+$primary: #4275eb;
+$secondary: #6e268a;
+
+.page-el{
+    background-image: linear-gradient(45deg, $secondary, rgba($primary, 0.7), $secondary);
+    padding: 50px 20px;
+    padding-bottom: 10px;
+    background: transparent !important;
+}
+
+html{
+    background-color: $secondary;
+}
+
+#__next{
+    background-color: #fffc;
+    background-image: linear-gradient(45deg, $secondary, rgba($primary, 0.7), $secondary);
+    padding-bottom: 100px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    overflow-y: scroll;
+
+    &::-webkit-scrollbar{
+        width: 2.5vw;
+        max-width: 7px;
+
+        @media screen and (max-width: 700px) {
+            width: 0px;
+        }
+    }
+
+    &::-webkit-scrollbar-thumb{
+        background-color: #fffc; 
+        border-radius: 100px;  
+    }
+}
+
+*{
+    font-family: "Poppins", sans-serif !important;
+}
+
+h1{
+    filter: drop-shadow(0px 0px 3px #0002);
+    text-align: center;
+    font-family: "Jersey 10", sans-serif !important;
+    letter-spacing: 1px;
+    font-size: 60px !important;
+
+    &.smaller{
+        font-size: 50px !important;
+        margin-bottom: 20px;
+    }
+}
+
+img{
+    user-select: none;
+    pointer-events: default;
+}
+
+
+.sax{
+    margin-bottom: -20px;
+}
+
+.bg-white{
+    background-color: #fff1;
+    border-radius: 20px;
+    border: 1px solid #fff2;
+    backdrop-filter: blur(30px);
+    box-shadow: 0px 0px 10px #0001 !important;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    max-width: 450px;
+
+    .primary-btn{
+        transition: all 0.5s ease;
+        margin-top: 30px;
+
+        &:disabled{
+            margin-top: -30px;
+            opacity: 0;
+            filter: blur(30px);
+        }
+    }
+}
+
+input{
+    border-radius: 10px !important;
+    border: 1px solid #fff2 !important;
+    background-color: #fff1!important;
+    color: #fff;
+    box-shadow: none !important;
+    outline: none;
+    font-weight: 500;
+
+    &::placeholder{
+        color: #fff9;
+    }
+    
+    &:focus, &:hover{
+        background-color: #fff9 !important;
+        color: #444 !important;
+        
+        &::placeholder{
+            color: #4446 !important;
+        }
+    }
+
+}
+
+.image-templates{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+
+    .setto{
+        padding: 3px 7px;
+        font-weight: 700;
+        font-size: 12px;
+        border-radius: 1000px;
+        background-color: #fff1;
+        border: 1px solid #fff2;
+        transition: all 0.5s ease;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        gap: 8px;
+        cursor: pointer;
+
+        &:active, &:focus{
+            transform: scale(1.05);
+        }
+
+        &.true{
+            background-color: #fff3;
+            color: #fff;
+        }
+    }
+}
+
+.error{
+    margin-top: 20px;
+    color: red;
+}
+
+.add-image{
+    padding: 10px 15px;
+    font-weight: 700;
+    background-color: #fff1;
+    border: 1px solid #fff2;
+    border-radius: 100px;
+    margin-bottom: 30px;
+}
+
+.dark-bg{
+    // background-color: #000;
+    border-radius: 10px;
+    overflow: hidden;
+    height: fit-content;
+    width: 100%;
+    // max-height: 300px;
+    margin-top: 15px;
+    box-shadow: 0px 0px 10px #0002;
+    position: relative !important;
+    font-family: "Lilita One", sans-serif;
+    // background-color: #999;
+    max-height:450px;
+    @media screen and (max-width: 500px) {
+            max-height: 350px;
+        }
+
+        @media screen and (max-width: 400px) {
+            max-height: 300px;
+        }
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    .absoluto{
+        width: 100%;
+        height: 100%;
+        position: absolute;
+        background-size: 1200px !important;
+        background-repeat: no-repeat;
+        background-position: center;
+        z-index: -1 !important;
+        
+        @media screen and (min-width: 800px) {
+            background-size: 1400px !important;
+        }
+
+        &::before{
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            background-color: #000c;
+        }
+    }
+
+    img{
+        width: 100%;
+        position: relative;
+        z-index: 9;
+        // height: fit-content;
+        min-height: 250px;
+        opacity: 1;
+        color: transparent;
+        background-size: contain;
+        background-repeat: no-repeat;
+        object-fit: cover;
+        object-position: top center;
+        background-position: center;
+        // background-image: url("https://pbs.twimg.com/profile_banners/1578160497664397318/1723059116/1080x360");
+    
+        
+    }
+
+    .absolute-div{
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        padding: 0px !important;
+        top: 0px !important;
+        z-index: 10;
+        .text{
+            position: absolute !important;
+            z-index: 40;
+            width: 100%;
+            text-align: center;
+            word-wrap: break-word;
+            padding: 0 15px !important;
+            // background-color: blue;
+            line-height: 120%;
+            font-size: 60px;
+            font-weight: bold;
+            font-family: "Lilita One", sans-serif !important;
+            
+
+
+            filter: drop-shadow(0px 0px 4px #0009);
+            
+            &:first-child{
+                top: 10px;
+            }
+
+            &:last-child{
+                bottom: 20px;
+            }
+
+            &.long-bottom, .long-top{
+                font-size: 45px;
+                
+                @media screen and (max-width: 600px) {
+                    font-size: 40px !important;
+                }
+    
+                @media screen and (max-width:450px) {
+                    font-size: 30px !important;
+                }
+            }
+        }
+
+        @media screen and (max-width: 600px) {
+            font-size: 55px !important;
+        }
+
+        @media screen and (max-width: 450px) {
+            .text{
+                font-size: 50px !important;
+            }
+        }
+
+        &.bytegen{
+            .text{
+                font-family: "Luckiest Guy", sans-serif !important;
+                font-family: "Jersey 10", sans-serif !important;
+                font-size: 100px;
+                color: rgb(237, 209, 52);
+                letter-spacing: 1px;
+                
+                &:last-child{
+                    bottom: 10px;
+                }
+
+                @media screen and (max-width: 600px) {
+                    font-size: 80px !important;
+                }
+
+                @media screen and (max-width:450px) {
+                    font-size: 70px !important;
+                }
+
+                &.long-bottom, .long-top{
+                    font-size: 55px;
+                    
+                    @media screen and (max-width: 600px) {
+                        font-size: 45px !important;
+                    }
+        
+                    @media screen and (max-width:450px) {
+                        font-size: 40px !important;
+                    }
+                }
+            }
+        }
+
+        &.doge{
+            .text{
+                font-family: "Luckiest Guy", sans-serif !important;
+                // font-family: "Jersey 10", sans-serif !important;
+                font-size: 60px;
+                // color: rgb(237, 209, 52);
+                // text-shadow: 0px 0px 10px rgb(74, 38, 101);
+                letter-spacing: 1px;
+                
+                @media screen and (max-width: 600px) {
+                    font-size: 60px !important;
+                }
+
+                @media screen and (max-width:450px) {
+                    font-size: 60px !important;
+                }
+
+                &.long-bottom, .long-top{
+                    font-size: 45px;
+                    
+                    @media screen and (max-width: 600px) {
+                        font-size: 40px !important;
+                    }
+        
+                    @media screen and (max-width:450px) {
+                        font-size: 30px !important;
+                    }
+                }
+            }
+        }
+
+        &.default{
+            .text{
+                font-family: "Concert One", sans-serif !important;
+                // font-family: "Jersey 10", sans-serif !important;
+                font-size: 80px;
+                // color: rgb(237, 209, 52);
+                // text-shadow: 0px 0px 10px rgb(74, 38, 101);
+                letter-spacing: 1px;
+
+                
+                @media screen and (max-width: 600px) {
+                    font-size: 70px !important;
+                }
+
+                @media screen and (max-width:450px) {
+                    font-size: 70px !important;
+                }
+                
+                &.long-bottom, .long-top{
+                    font-size: 50px;
+                    
+                    @media screen and (max-width: 600px) {
+                        font-size: 45px !important;
+                    }
+        
+                    @media screen and (max-width:450px) {
+                        font-size: 45px !important;
+                    }
+                }
+            }
+        }
+        
+        &.elon-musk{
+            .text{
+                font-family: "Lilita One", sans-serif !important;
+                // font-family: "Jersey 10", sans-serif !important;
+                font-size: 60px;
+                // color: rgb(237, 209, 52);
+                // text-shadow: 0px 0px 10px rgb(74, 38, 101);
+                
+                @media screen and (max-width: 600px) {
+                    font-size: 50px !important;
+                }
+
+                @media screen and (max-width:450px) {
+                    font-size: 50px !important;
+                }
+
+                &.long-bottom, .long-top{
+                    font-size: 45px;
+                    
+                    @media screen and (max-width: 600px) {
+                        font-size: 40px !important;
+                    }
+        
+                    @media screen and (max-width:450px) {
+                        font-size: 30px !important;
+                    }
+                }
+            }
+        }
+    }
+
+    &.download{
+        position: fixed !important;
+        top: 0;
+        left: 22px;
+        width: calc(100% - 44px);
+        z-index: 1000;
+        pointer-events: none;
+
+        .absolute-div{
+            transform: translateY(-45px);
+            .text{
+            }
+        }
+    }
+}
+
+
+.hide-me{
+    opacity: 0;
+}
+
+.mainres{
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    p{
+        max-width: 400px;
+    }
+}
+
+.primary-btn{
+    background-color: #fff1;
+    border: 1px solid #fff4;
+    font-weight: 600;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 7px;
+    font-size: 17px;
+    padding: 8px 20px;
+    border-radius: 30px;
+
+    &:hover{
+        background-color: #fff1 !important;
+    }
+
+    &:active{
+        transform: scale(1.05);
+    }
+
+    &::before{
+        content: "";
+        position: absolute;
+        width: 30px;
+        height: calc(100% + 40px);
+        top: -20px;
+        background-color: #fff4;
+        transform: rotate(20deg);
+        left: -20px;
+        animation: move 3s linear forwards infinite;
+        filter: blur(10px);
+
+        @keyframes move {
+            0%{
+                left: -100px;
+            }
+            100%{
+                left: calc(100% + 100px);
+            }
+        }
+    }
+}
+
+.bottom-details{
+    padding: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    border-radius: 200px;
+    background-color: #fff1;
+    border: 1px solid #fff1;
+    backdrop-filter: blur(30px);
+
+    @media screen and (max-width: 600px) {
+        padding: 7px;
+    }
+}
+
+.center-me{
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 100%;
+    z-index: 20;
+    margin-top: 20px;
+}
+
+.link{
+    width: 35px;
+    height: 35px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border-radius: 1000px;
+    border: 1px solid #fff2;
+    background: #fff2;
+    font-size: 18px;
+    transition: all 0.2s ease;
+    backdrop-filter: blur(10px);
+    @media screen and (max-width: 600px) {
+        width: 30px;
+        height: 30px;
+        font-size: 16px;
+    }
+    
+    &:active{
+        transform: scale(1.3);
+    }
+}
